@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>ФОРМА — кухни и мебель на заказ (концепт)</title>
+    <meta name="description" content="Демонстрационный концепт архитектурного каталога кухонь и корпусной мебели на заказ «ФОРМА».">
+    <meta property="og:title" content="ФОРМА — кухни и мебель на заказ">
+    <meta property="og:description" content="Демонстрационный концепт студии кухонь и корпусной мебели.">
+    <meta property="og:image" content="assets/og-cover.jpg">
+    <link rel="preload" as="image" href="assets/kitchen-graphite.webp" fetchpriority="high">
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("assets/manropecyrillic.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Manrope";
+        src: url("assets/manropelatin.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      /* Stykka-inspired achromatic catalog tokens */
+      :root {
+        --bg: #ffffff;
+        --ink: #000000;
+        --muted: #595959;
+        --plate: #b8b8b8;
+        --rule: #e5e5e5;
+        --surface: #f7f7f5;
+        --max-w: 1280px;
+        --gutter: clamp(20px, 4vw, 48px);
+        --header-h: 64px;
+        --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 15px/1.55 var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      img { display: block; max-width: 100%; height: auto; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select { font: inherit; color: inherit; }
+      button { cursor: pointer; background: none; border: 0; padding: 0; }
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      .site-header:not(.is-solid) :focus-visible,
+      .hero :focus-visible { outline-color: #ffffff; }
+      .tabular { font-variant-numeric: tabular-nums; }
+
+      .container {
+        width: min(100% - 2 * var(--gutter), var(--max-w));
+        margin-inline: auto;
+      }
+
+      /* Header */
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 40;
+        height: var(--header-h);
+        color: #ffffff;
+        background: transparent;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+        transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+      }
+      .site-header.is-solid {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        color: var(--ink);
+        border-bottom-color: var(--rule);
+      }
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .nav a { opacity: 0.88; transition: opacity 160ms ease; }
+      .nav a:hover { opacity: 1; }
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 16px;
+        border: 1px solid currentColor;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background 180ms ease, color 180ms ease;
+      }
+      .site-header:not(.is-solid) .header-cta:hover { background: #ffffff; color: #000000; }
+      .site-header.is-solid .header-cta:hover { background: #000000; color: #ffffff; }
+      .menu-btn {
+        display: none;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid currentColor;
+        border-radius: 8px;
+      }
+
+      /* Full-bleed Hero */
+      .hero {
+        position: relative;
+        min-height: min(100svh, 900px);
+        display: flex;
+        align-items: flex-end;
+        background: #141414;
+        color: #ffffff;
+        overflow: hidden;
+      }
+      .hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.06) 42%, rgba(0,0,0,0.68) 100%);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding-block: calc(var(--header-h) + 48px) clamp(44px, 7vh, 80px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        align-items: end;
+        gap: 32px;
+      }
+      .eyebrow {
+        margin: 0 0 14px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.86;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
+      .hero-side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .hero-lead {
+        margin: 0;
+        max-width: 38ch;
+        font-size: 15px;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .btn-outline-light, .btn-outline-dark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+      }
+      .btn-outline-light {
+        border: 1px solid #ffffff;
+        color: #ffffff;
+        background: transparent;
+      }
+      .btn-outline-light:hover { background: #ffffff; color: #000000; }
+      .btn-outline-dark {
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        background: transparent;
+      }
+      .btn-outline-dark:hover { background: var(--ink); color: #ffffff; }
+      .btn-solid-dark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background 180ms ease, color 180ms ease;
+      }
+      .btn-solid-dark:hover { background: #ffffff; color: var(--ink); }
+
+      /* Sections */
+      .section {
+        padding-block: clamp(64px, 7.5vw, 108px);
+        border-bottom: 1px solid var(--rule);
+      }
+      .section-opener {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px 32px;
+        margin-bottom: clamp(32px, 4vw, 52px);
+      }
+      .section-kicker {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(28px, 3.6vw, 44px);
+        font-weight: 400;
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+      .section-note {
+        margin: 0;
+        max-width: 44ch;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* 4-column craft principles */
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .principle {
+        border-top: 1px solid var(--ink);
+        padding-top: 18px;
+      }
+      .principle-num {
+        display: block;
+        margin-bottom: 18px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .principle h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .principle p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Editorial Catalog Gallery */
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(20px, 2.5vw, 32px);
+      }
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .project-card.is-wide {
+        grid-column: 1 / -1;
+      }
+      .project-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .project-card.is-wide .project-media {
+        aspect-ratio: 16 / 9;
+      }
+      .project-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .project-card:hover .project-media img {
+        transform: scale(1.025);
+      }
+      .project-meta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .project-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .project-spec {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .project-price {
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      /* Interactive Price Estimator */
+      .calc-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: start;
+      }
+      .calc-group {
+        padding-block: 22px;
+        border-top: 1px solid var(--rule);
+      }
+      .calc-group:last-child { border-bottom: 1px solid var(--rule); }
+      .calc-label {
+        display: block;
+        margin-bottom: 14px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .seg-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .seg-btn {
+        padding: 10px 16px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 400;
+        transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+      }
+      .seg-btn:hover { border-color: var(--ink); }
+      .seg-btn[aria-pressed="true"] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #ffffff;
+        font-weight: 500;
+      }
+      .calc-summary {
+        position: sticky;
+        top: calc(var(--header-h) + 24px);
+        padding: 32px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+      }
+      .mono-note {
+        margin: 0 0 22px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .summary-price {
+        margin: 0 0 6px;
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+      }
+      .summary-sub {
+        margin: 0 0 24px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .summary-rows {
+        margin: 0 0 24px;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--rule);
+      }
+      .summary-rows li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 11px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 13px;
+      }
+      .summary-rows span { color: var(--muted); }
+      .summary-rows strong { font-weight: 500; }
+
+      /* Clean Price Rows */
+      .price-table {
+        border-top: 1px solid var(--ink);
+      }
+      .price-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+        gap: 16px 24px;
+        align-items: baseline;
+        padding-block: 20px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .price-row strong {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+      .price-row span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .price-row .val {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      /* Footer */
+      footer {
+        padding-block: clamp(48px, 6vw, 72px) 36px;
+        background: var(--bg);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+        gap: 32px;
+        align-items: start;
+        padding-bottom: 36px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .footer-brand {
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+      }
+      .footer-copy {
+        margin: 0;
+        max-width: 36ch;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .footer-meta {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+      }
+      .footer-meta a { text-decoration: underline; text-underline-offset: 3px; }
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-top: 22px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Lightbox & Request Dialog */
+      dialog {
+        width: min(calc(100% - 32px), 920px);
+        max-height: calc(100svh - 48px);
+        padding: 0;
+        border: 1px solid var(--ink);
+        background: #ffffff;
+        color: var(--ink);
+      }
+      dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+      .modal-body { padding: 28px; }
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .modal-head h3 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+      .modal-close {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .modal-close:hover { border-color: var(--ink); }
+      .lightbox-img { width: 100%; max-height: 70svh; object-fit: contain; background: var(--surface); }
+      .lightbox-cap { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+      .form-field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .form-field label { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      .form-field input, .form-field textarea {
+        padding: 11px 12px;
+        border: 1px solid #cfcfcf;
+        border-radius: 6px;
+        font: 400 15px/1.4 var(--font-sans);
+      }
+      .form-field textarea { min-height: 92px; resize: vertical; }
+      .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+      /* Mobile nav drawer */
+      .mobile-nav {
+        position: fixed;
+        inset: var(--header-h) 0 0;
+        z-index: 39;
+        background: #ffffff;
+        color: var(--ink);
+        padding: 28px var(--gutter);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border-top: 1px solid var(--rule);
+      }
+      .mobile-nav[hidden] { display: none; }
+      .mobile-nav a { font-size: 22px; font-weight: 400; letter-spacing: -0.03em; padding-block: 6px; border-bottom: 1px solid var(--rule); }
+
+      @media (max-width: 960px) {
+        .hero-content { grid-template-columns: 1fr; }
+        .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .calc-grid { grid-template-columns: 1fr; }
+        .calc-summary { position: static; }
+        .footer-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 720px) {
+        .nav, .header-cta { display: none; }
+        .menu-btn { display: inline-flex; }
+        .catalog-grid { grid-template-columns: 1fr; }
+        .project-card.is-wide .project-media { aspect-ratio: 4 / 3; }
+        .principles { grid-template-columns: 1fr; gap: 24px; }
+        .price-row { grid-template-columns: 1fr auto; gap: 4px 16px; }
+        .price-row span { grid-column: 1 / -1; order: 3; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">ФОРМА</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#projects">Проекты</a>
+          <a href="#estimator">Расчёт</a>
+          <a href="#prices">Цены</a>
+          <a href="#process">Этапы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <button type="button" class="header-cta" id="open-request">Запросить расчёт</button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M0 1h18M0 7h18M0 13h18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
+      <a href="#projects">Проекты</a>
+      <a href="#estimator">Расчёт стоимости</a>
+      <a href="#prices">Ориентиры цен</a>
+      <a href="#process">Этапы работы</a>
+      <a href="#contacts">Контакты</a>
+      <button type="button" class="btn-solid-dark" id="mobile-request">Запросить расчёт</button>
+    </nav>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-img" src="assets/kitchen-graphite.webp" width="1152" height="864" alt="Минималистичная матовая графитовая кухня с нишей из дуба" fetchpriority="high">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <div>
+            <p class="eyebrow">Демонстрационный концепт · Кухни и мебель</p>
+            <h1 id="hero-title">Кухни и&nbsp;корпусная мебель на&nbsp;заказ</h1>
+          </div>
+          <div class="hero-side">
+            <p class="hero-lead">Архитектурный крой, матовые фасады без лишних ручек и честная смета до старта производства. Проекты под размер вашей квартиры.</p>
+            <a class="btn-outline-light" href="#estimator">Рассчитать проект</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Принципы производства">
+        <div class="container principles">
+          <article class="principle">
+            <span class="principle-num tabular">01</span>
+            <h3>Собственный цех</h3>
+            <p>Распил, кромление и контрольная сборка в одном помещении без перепродаж и посредников.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num tabular">02</span>
+            <h3>Точная смета</h3>
+            <p>Фиксируем спецификацию, фурнитуру и стоимость в договоре до запуска заказа в работу.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num tabular">03</span>
+            <h3>Чистые линии</h3>
+            <p>Теневые зазоры, встроенная техника вровень с фасадами и скрытая подсветка без визуального шума.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num tabular">04</span>
+            <h3>Срок 35–45 дней</h3>
+            <p>От замера и чертежа до аккуратного монтажа с вывозом упаковки и регулировкой фасадов.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-opener">
+            <div>
+              <p class="section-kicker">Каталог концептов</p>
+              <h2 id="projects-title">Выполненные проекты</h2>
+            </div>
+            <p class="section-note">Чистая архитектурная съёмка без визуального шума — нажмите на любой кадр, чтобы рассмотреть детали крупнее.</p>
+          </div>
+
+          <div class="catalog-grid">
+            <article class="project-card is-wide">
+              <button type="button" class="project-media" data-lightbox="assets/kitchen-island.webp" data-caption="Кухня с островом из травертина и пеналами из рифлёного дуба — 4,4 м, от 380 000 ₽" aria-label="Открыть фото: Кухня с островом из травертина">
+                <img src="assets/kitchen-island.webp" width="1152" height="864" alt="Кухонный остров из травертина со шпонированными пеналами" loading="lazy" decoding="async">
+              </button>
+              <div class="project-meta">
+                <div>
+                  <h3 class="project-title">Остров Травертин и дуб</h3>
+                  <p class="project-spec">4,4 м · Эмаль тауп, рифлёный шпон дуба, скрытый монтаж техники</p>
+                </div>
+                <span class="project-price tabular">от 380 000 ₽</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <button type="button" class="project-media" data-lightbox="assets/kitchen-graphite.webp" data-caption="Матовая графитовая кухня с нишей из натурального дуба — 3,6 м, от 295 000 ₽" aria-label="Открыть фото: Кухня Графит и дуб">
+                <img src="assets/kitchen-graphite.webp" width="1152" height="864" alt="Матовая графитовая кухня с нишей из дуба" loading="lazy" decoding="async">
+              </button>
+              <div class="project-meta">
+                <div>
+                  <h3 class="project-title">Графит и тёплый дуб</h3>
+                  <p class="project-spec">3,6 м · Матовые фасады anti-fingerprint, кварцевая столешница</p>
+                </div>
+                <span class="project-price tabular">от 295 000 ₽</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <button type="button" class="project-media" data-lightbox="assets/dressing-walnut.webp" data-caption="Гардеробная система из ореха и тонированного стекла — 3,2 м, от 260 000 ₽" aria-label="Открыть фото: Гардеробная Орех">
+                <img src="assets/dressing-walnut.webp" width="1152" height="864" alt="Встроенная гардеробная из ореха с тонированным стеклом" loading="lazy" decoding="async">
+              </button>
+              <div class="project-meta">
+                <div>
+                  <h3 class="project-title">Гардеробная Орех</h3>
+                  <p class="project-spec">3,2 м · Тонированное стекло в бронзовом профиле, линейная подсветка</p>
+                </div>
+                <span class="project-price tabular">от 260 000 ₽</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="estimator" aria-labelledby="estimator-title">
+        <div class="container">
+          <div class="section-opener">
+            <div>
+              <p class="section-kicker">Предварительная смета</p>
+              <h2 id="estimator-title">Калькулятор кухни</h2>
+            </div>
+            <p class="section-note">Быстрый ориентир бюджета до выезда на замер. Итоговая стоимость зависит от фурнитуры и наполнения.</p>
+          </div>
+
+          <div class="calc-grid">
+            <div>
+              <div class="calc-group">
+                <span class="calc-label">1. Длина кухни</span>
+                <div class="seg-row" data-group="length">
+                  <button type="button" class="seg-btn tabular" data-value="2.4" aria-pressed="false">2,4 м</button>
+                  <button type="button" class="seg-btn tabular" data-value="3.2" aria-pressed="true">3,2 м</button>
+                  <button type="button" class="seg-btn tabular" data-value="4.0" aria-pressed="false">4,0 м</button>
+                  <button type="button" class="seg-btn tabular" data-value="4.8" aria-pressed="false">4,8 м</button>
+                </div>
+              </div>
+
+              <div class="calc-group">
+                <span class="calc-label">2. Материал фасадов</span>
+                <div class="seg-row" data-group="facade">
+                  <button type="button" class="seg-btn" data-value="65000" data-label="Матовый ЛДСП" aria-pressed="false">Матовый ЛДСП</button>
+                  <button type="button" class="seg-btn" data-value="84000" data-label="Эмаль soft-touch" aria-pressed="true">Эмаль soft-touch</button>
+                  <button type="button" class="seg-btn" data-value="98000" data-label="Шпон дуба" aria-pressed="false">Шпон дуба</button>
+                </div>
+              </div>
+
+              <div class="calc-group">
+                <span class="calc-label">3. Дополнительно</span>
+                <div class="seg-row" data-group="extras">
+                  <button type="button" class="seg-btn" data-addon="58000" data-label="Столешница из камня" aria-pressed="false">Каменная столешница (+58 000 ₽)</button>
+                  <button type="button" class="seg-btn" data-addon="18000" data-label="Подсветка рабочей зоны" aria-pressed="true">LED-подсветка (+18 000 ₽)</button>
+                  <button type="button" class="seg-btn" data-addon="42000" data-label="Доводчики и карго" aria-pressed="false">Фурнитура премиум (+42 000 ₽)</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="calc-summary" aria-live="polite">
+              <p class="mono-note">SPEC / DRAFT — расчёт ориентировочный, фиксируется после замера помещения</p>
+              <p class="summary-price tabular" id="calc-total">от 286 800 ₽</p>
+              <p class="summary-sub">Срок изготовления: 35–45 рабочих дней</p>
+              <ul class="summary-rows">
+                <li><span>Длина гарнитура</span><strong class="tabular" id="sum-length">3,2 м</strong></li>
+                <li><span>Фасады</span><strong id="sum-facade">Эмаль soft-touch</strong></li>
+                <li><span>Опции</span><strong id="sum-extras">LED-подсветка</strong></li>
+              </ul>
+              <button type="button" class="btn-solid-dark" id="apply-calc">Отправить этот расчёт</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="prices" aria-labelledby="prices-title">
+        <div class="container">
+          <div class="section-opener">
+            <div>
+              <p class="section-kicker">Базовые позиции</p>
+              <h2 id="prices-title">Ориентиры цен</h2>
+            </div>
+            <p class="section-note">Без раздутых карточек — понятные вилки бюджета по ключевым типам проектов.</p>
+          </div>
+
+          <div class="price-table">
+            <div class="price-row">
+              <strong>Прямая кухня</strong>
+              <span>2,4–3,2 м · базовое наполнение, ЛДСП / эмаль</span>
+              <span class="val tabular">от 215 000 ₽</span>
+            </div>
+            <div class="price-row">
+              <strong>Угловая кухня с пеналами</strong>
+              <span>3,6–4,5 м · встроенная техника, доводчики</span>
+              <span class="val tabular">от 320 000 ₽</span>
+            </div>
+            <div class="price-row">
+              <strong>Кухня с островом</strong>
+              <span>Шпон дуба, столешница из камня или травертина</span>
+              <span class="val tabular">от 410 000 ₽</span>
+            </div>
+            <div class="price-row">
+              <strong>Встроенный шкаф / гардеробная</strong>
+              <span>Под потолок, теневые зазоры, LED-профиль</span>
+              <span class="val tabular">от 160 000 ₽</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-opener">
+            <div>
+              <p class="section-kicker">Порядок работы</p>
+              <h2 id="process-title">Четыре шага до монтажа</h2>
+            </div>
+          </div>
+          <div class="principles">
+            <article class="principle">
+              <span class="principle-num tabular">01</span>
+              <h3>Замер</h3>
+              <p>Лазерный замер стен, углов и выводов коммуникаций с учётом ровного пола.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-num tabular">02</span>
+              <h3>Проект и смета</h3>
+              <p>Чертежи, подбор живых образцов фасадов и окончательная фиксация цены.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-num tabular">03</span>
+              <h3>Производство</h3>
+              <p>Изготовление корпусов, покраска или шпонирование фасадов, контрольная сборка.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-num tabular">04</span>
+              <h3>Монтаж</h3>
+              <p>Бережная доставка, установка за 1–2 дня, регулировка зазоров и сдача проекта.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contacts">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand">ФОРМА</p>
+            <p class="footer-copy">Демонстрационный концепт сайта студии кухонь и корпусной мебели для портфолио.</p>
+          </div>
+          <div class="footer-meta">
+            <span class="tabular">+7 (900) 000-00-00</span>
+            <span>ул. Примерная, 12 (демо-адрес)</span>
+            <span>Пн–Сб, 10:00–19:00</span>
+          </div>
+          <div>
+            <button type="button" class="btn-outline-dark" id="footer-request">Запросить расчёт</button>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 «ФОРМА». Демо-проект — контакты и цены носят ознакомительный характер.</span>
+          <span>Архитектурный каталог · Portfolio concept</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="lightbox-dialog" aria-label="Просмотр фотографии проекта">
+      <div class="modal-body">
+        <div class="modal-head">
+          <h3 id="lightbox-title">Проект</h3>
+          <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+        </div>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <p class="lightbox-cap" id="lightbox-cap"></p>
+      </div>
+    </dialog>
+
+    <dialog id="request-dialog" aria-labelledby="request-title">
+      <div class="modal-body">
+        <div class="modal-head">
+          <h3 id="request-title">Запросить расчёт</h3>
+          <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+        </div>
+        <p class="mono-note">Демо-форма: данные никуда не отправляются — формируется превью заявки для демонстрации работы интерфейса.</p>
+        <form id="demo-form">
+          <div class="form-field">
+            <label for="req-name">Имя</label>
+            <input id="req-name" type="text" placeholder="Алексей" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="req-note">Параметры проекта</label>
+            <textarea id="req-note" placeholder="Укажите планировку или приложите расчёт из калькулятора"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn-solid-dark">Сформировать заявку</button>
+          </div>
+          <p class="lightbox-cap" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </dialog>
+
+    <script>
+      "use strict";
+      const header = document.getElementById("site-header");
+      const onScroll = () => header.classList.toggle("is-solid", window.scrollY > 40);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Mobile menu
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileNav = document.getElementById("mobile-nav");
+      const setMenu = (open) => {
+        mobileNav.hidden = !open;
+        menuBtn.setAttribute("aria-expanded", String(open));
+      };
+      menuBtn.addEventListener("click", () => setMenu(mobileNav.hidden));
+      mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+      // Calculator
+      let lengthVal = 3.2;
+      let facadeRate = 84000;
+      let facadeName = "Эмаль soft-touch";
+      const calcTotal = document.getElementById("calc-total");
+      const sumLength = document.getElementById("sum-length");
+      const sumFacade = document.getElementById("sum-facade");
+      const sumExtras = document.getElementById("sum-extras");
+      const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n / 100) * 100) + " ₽";
+
+      function getExtras() {
+        return Array.from(document.querySelectorAll('[data-group="extras"] [aria-pressed="true"]')).map((b) => ({
+          cost: Number(b.dataset.addon),
+          label: b.dataset.label,
+        }));
+      }
+
+      function updateCalc() {
+        const extras = getExtras();
+        const extraSum = extras.reduce((a, b) => a + b.cost, 0);
+        const total = lengthVal * facadeRate + extraSum;
+        calcTotal.textContent = "от " + fmt(total);
+        sumLength.textContent = String(lengthVal).replace(".", ",") + " м";
+        sumFacade.textContent = facadeName;
+        sumExtras.textContent = extras.length ? extras.map((e) => e.label).join(", ") : "Без доп. опций";
+        return { total, extras };
+      }
+
+      document.querySelectorAll('[data-group="length"] .seg-btn').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll('[data-group="length"] .seg-btn').forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          lengthVal = Number(btn.dataset.value);
+          updateCalc();
+        });
+      });
+
+      document.querySelectorAll('[data-group="facade"] .seg-btn').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll('[data-group="facade"] .seg-btn').forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          facadeRate = Number(btn.dataset.value);
+          facadeName = btn.dataset.label;
+          updateCalc();
+        });
+      });
+
+      document.querySelectorAll('[data-group="extras"] .seg-btn').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", String(next));
+          updateCalc();
+        });
+      });
+      updateCalc();
+
+      // Dialogs
+      const lightbox = document.getElementById("lightbox-dialog");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbCap = document.getElementById("lightbox-cap");
+      const reqDialog = document.getElementById("request-dialog");
+      const reqNote = document.getElementById("req-note");
+      const formStatus = document.getElementById("form-status");
+
+      document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lbImg.src = btn.dataset.lightbox;
+          lbImg.alt = btn.dataset.caption;
+          lbCap.textContent = btn.dataset.caption;
+          lightbox.showModal();
+        });
+      });
+
+      const openRequest = (prefill = "") => {
+        setMenu(false);
+        if (prefill) reqNote.value = prefill;
+        formStatus.hidden = true;
+        reqDialog.showModal();
+      };
+
+      document.getElementById("open-request").addEventListener("click", () => openRequest());
+      document.getElementById("footer-request").addEventListener("click", () => openRequest());
+      document.getElementById("mobile-request").addEventListener("click", () => openRequest());
+      document.getElementById("apply-calc").addEventListener("click", () => {
+        const { total, extras } = updateCalc();
+        const opt = extras.length ? extras.map((e) => e.label).join(", ") : "база";
+        openRequest(`Кухня ${String(lengthVal).replace(".", ",")} м, ${facadeName}, опции: ${opt}. Ориентир: от ${fmt(total)}.`);
+      });
+
+      document.querySelectorAll("dialog").forEach((dlg) => {
+        dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+        dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+      });
+
+      document.getElementById("demo-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        formStatus.textContent = "Черновик заявки сформирован (демо-режим, данные не передавались).";
+        formStatus.hidden = false;
+      });
+    </script>
+  </body>
+</html>

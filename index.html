@@ -5,6 +5,7 @@
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='white'/%3E%3Cellipse cx='32' cy='32' rx='19' ry='14' fill='none' stroke='black' stroke-width='4'/%3E%3Cpath d='M32 10v44' stroke='black' stroke-width='4'/%3E%3C/svg%3E">
     <title>ФОРМА — кухни и мебель на заказ (концепт)</title>
     <meta name="description" content="Демонстрационный концепт архитектурного каталога кухонь и корпусной мебели на заказ «ФОРМА».">
     <meta property="og:title" content="ФОРМА — кухни и мебель на заказ">
@@ -571,6 +572,7 @@
         border-top: 1px solid var(--rule);
       }
       .mobile-nav[hidden] { display: none; }
+      @media (min-width: 721px) { .mobile-nav { display: none; } }
       .mobile-nav a { font-size: 22px; font-weight: 400; letter-spacing: -0.03em; padding-block: 6px; border-bottom: 1px solid var(--rule); }
 
       @media (max-width: 960px) {
@@ -668,7 +670,7 @@
               <p class="section-kicker">Каталог концептов</p>
               <h2 id="projects-title">Концепты проектов</h2>
             </div>
-            <p class="section-note">Чистая архитектурная съёмка без визуального шума — нажмите на любой кадр, чтобы рассмотреть детали крупнее.</p>
+            <p class="section-note">Шесть интерьерных концептов с ориентировочными ценами. Откройте любой проект, чтобы рассмотреть материалы и детали.</p>
           </div>
 
           <div class="catalog-grid">
@@ -708,6 +710,45 @@
                   <p class="project-spec">3,2 м · Тонированное стекло в бронзовом профиле, линейная подсветка</p>
                 </div>
                 <span class="project-price tabular">от 260 000 ₽</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <button type="button" class="project-media" data-lightbox="assets/sand-kitchen.webp" data-caption="Прямая кухня с матовыми фасадами цвета слоновой кости и дубовой столешницей — визуализация, 2,8 м, от 235 000 ₽" aria-label="Открыть визуализацию: Кухня Слоновая кость">
+                <img src="assets/sand-kitchen.webp" width="1448" height="1086" alt="Светлая прямая кухня с дубовой столешницей и матовыми фасадами" loading="lazy" decoding="async">
+              </button>
+              <div class="project-meta">
+                <div>
+                  <h3 class="project-title">Слоновая кость</h3>
+                  <p class="project-spec">2,8 м · Матовая эмаль, дубовая столешница · Визуализация</p>
+                </div>
+                <span class="project-price tabular">от 235 000 ₽</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <button type="button" class="project-media" data-lightbox="assets/olive-kitchen.webp" data-caption="Угловая кухня с оливковыми фасадами, шпоном ясеня и светлым камнем — визуализация, 3,8 м, от 340 000 ₽" aria-label="Открыть визуализацию: Кухня Олива и ясень">
+                <img src="assets/olive-kitchen.webp" width="1448" height="1086" alt="Угловая кухня с оливковыми фасадами и верхними шкафами из светлого ясеня" loading="lazy" decoding="async">
+              </button>
+              <div class="project-meta">
+                <div>
+                  <h3 class="project-title">Олива и ясень</h3>
+                  <p class="project-spec">3,8 м · Шпон, сатиновая эмаль, светлый камень · Визуализация</p>
+                </div>
+                <span class="project-price tabular">от 340 000 ₽</span>
+              </div>
+            </article>
+
+            <article class="project-card is-wide">
+              <button type="button" class="project-media" data-lightbox="assets/hallway-ash.webp" data-caption="Встроенная прихожая со шпоном ясеня, нишей для сидения и зеркалом — визуализация, 4,0 м, от 285 000 ₽" aria-label="Открыть визуализацию: Прихожая Тёплый ясень">
+                <img src="assets/hallway-ash.webp" width="1448" height="1086" alt="Встроенная прихожая из ясеня с зеркалом и подсвеченной мягкой нишей" loading="lazy" decoding="async">
+              </button>
+              <div class="project-meta">
+                <div>
+                  <h3 class="project-title">Прихожая Тёплый ясень</h3>
+                  <p class="project-spec">4,0 м · Шпон ясеня, мягкая ниша, скрытая подсветка · Визуализация</p>
+                </div>
+                <span class="project-price tabular">от 285 000 ₽</span>
               </div>
             </article>
           </div>
@@ -862,7 +903,7 @@
       </div>
     </footer>
 
-    <dialog id="lightbox-dialog" aria-label="Просмотр фотографии проекта">
+    <dialog id="lightbox-dialog" aria-labelledby="lightbox-title">
       <div class="modal-body">
         <div class="modal-head">
           <h3 id="lightbox-title">Проект</h3>
@@ -883,11 +924,11 @@
         <form id="demo-form">
           <div class="form-field">
             <label for="req-name">Имя</label>
-            <input id="req-name" type="text" placeholder="Алексей" autocomplete="off">
+            <input id="req-name" type="text" placeholder="Алексей" autocomplete="off" required maxlength="80">
           </div>
           <div class="form-field">
             <label for="req-note">Параметры проекта</label>
-            <textarea id="req-note" placeholder="Укажите планировку или приложите расчёт из калькулятора"></textarea>
+            <textarea id="req-note" placeholder="Укажите планировку или приложите расчёт из калькулятора" required maxlength="2000"></textarea>
           </div>
           <div class="modal-actions">
             <button type="submit" class="btn-solid-dark">Сформировать заявку</button>
@@ -913,6 +954,19 @@
       };
       menuBtn.addEventListener("click", () => setMenu(mobileNav.hidden));
       mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+      const mobileBreakpoint = window.matchMedia("(max-width: 720px)");
+      mobileBreakpoint.addEventListener("change", (event) => {
+        if (event.matches || mobileNav.hidden) return;
+        const restoreFocus = mobileNav.contains(document.activeElement) || document.activeElement === menuBtn;
+        setMenu(false);
+        if (restoreFocus) document.querySelector(".nav a")?.focus({ preventScroll: true });
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobileNav.hidden) {
+          setMenu(false);
+          menuBtn.focus({ preventScroll: true });
+        }
+      });
 
       // Calculator
       let lengthVal = 3.2;
@@ -976,6 +1030,7 @@
       const lbCap = document.getElementById("lightbox-cap");
       const reqDialog = document.getElementById("request-dialog");
       const reqNote = document.getElementById("req-note");
+      const reqName = document.getElementById("req-name");
       const formStatus = document.getElementById("form-status");
 
       document.querySelectorAll("[data-lightbox]").forEach((btn) => {
@@ -983,6 +1038,7 @@
           lbImg.src = btn.dataset.lightbox;
           lbImg.alt = btn.dataset.caption;
           lbCap.textContent = btn.dataset.caption;
+          document.getElementById("lightbox-title").textContent = btn.closest(".project-card").querySelector(".project-title").textContent;
           lightbox.showModal();
         });
       });
@@ -990,6 +1046,8 @@
       const openRequest = (prefill = "") => {
         setMenu(false);
         if (prefill) reqNote.value = prefill;
+        reqName.setCustomValidity("");
+        reqNote.setCustomValidity("");
         formStatus.hidden = true;
         reqDialog.showModal();
       };
@@ -1008,8 +1066,16 @@
         dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dlg.close()));
       });
 
+      [reqName, reqNote].forEach((field) => field.addEventListener("input", () => {
+        field.setCustomValidity("");
+        formStatus.hidden = true;
+      }));
       document.getElementById("demo-form").addEventListener("submit", (e) => {
         e.preventDefault();
+        reqName.setCustomValidity(reqName.value.trim() ? "" : "Укажите имя.");
+        reqNote.setCustomValidity(reqNote.value.trim() ? "" : "Опишите параметры проекта.");
+        formStatus.hidden = true;
+        if (!e.currentTarget.reportValidity()) return;
         formStatus.textContent = "Черновик заявки сформирован (демо-режим, данные не передавались).";
         formStatus.hidden = false;
       });

@@ -58,7 +58,7 @@
       a { color: inherit; text-decoration: none; }
       button, input, select { font: inherit; color: inherit; }
       button { cursor: pointer; background: none; border: 0; padding: 0; }
-      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      :focus-visible { outline: 2px solid #746c60; outline-offset: 3px; }
       .site-header:not(.is-solid) :focus-visible,
       .hero :focus-visible { outline-color: #ffffff; }
       .tabular { font-variant-numeric: tabular-nums; }
@@ -548,7 +548,13 @@
         border-radius: 6px;
         font: 400 15px/1.4 var(--font-sans);
       }
+      .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+        outline: none;
+        border-color: #746c60;
+        box-shadow: inset 0 0 0 1px #746c60;
+      }
       .form-field textarea { min-height: 92px; resize: vertical; }
+      .request-note { margin: 0 0 24px; color: var(--muted); font: 400 14px/1.5 var(--font-sans); }
       .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
       /* Mobile nav drawer */
@@ -660,7 +666,7 @@
           <div class="section-opener">
             <div>
               <p class="section-kicker">Каталог концептов</p>
-              <h2 id="projects-title">Выполненные проекты</h2>
+              <h2 id="projects-title">Концепты проектов</h2>
             </div>
             <p class="section-note">Чистая архитектурная съёмка без визуального шума — нажмите на любой кадр, чтобы рассмотреть детали крупнее.</p>
           </div>
@@ -873,7 +879,7 @@
           <h3 id="request-title">Запросить расчёт</h3>
           <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
         </div>
-        <p class="mono-note">Демо-форма: данные никуда не отправляются — формируется превью заявки для демонстрации работы интерфейса.</p>
+        <p class="request-note">Демо-заявка. Данные не отправляются.</p>
         <form id="demo-form">
           <div class="form-field">
             <label for="req-name">Имя</label>
